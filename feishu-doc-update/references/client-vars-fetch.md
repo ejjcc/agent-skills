@@ -24,7 +24,7 @@ export PLAYWRIGHT_MCP_EXTENSION_TOKEN=<token>
 playwright-cli attach --extension
 ```
 
-用户必须已经在 Chrome 登录 `bytedance.larkoffice.com`（或对应 host）。skill 不负责登录，只复用已有 session。
+用户必须已经在 Chrome 登录对应租户域名（如 `your-tenant.feishu.cn` 或 `your-tenant.larksuite.com`）。skill 不负责登录，只复用已有 session。
 
 ## 脚本用法
 
@@ -33,7 +33,7 @@ bash scripts/fetch_client_vars.sh \
   --doc-id <obj_token> \
   [--wiki-token <wiki_node_token>] \
   [--wiki-space-id <space_id>] \
-  [--host https://bytedance.larkoffice.com] \
+  [--host https://your-tenant.feishu.cn] \
   --output <tmp_dir>/cv_snapshot.json
 ```
 
@@ -42,7 +42,7 @@ bash scripts/fetch_client_vars.sh \
 - `--doc-id`：docx 的 `obj_token`（从 `lark-cli wiki spaces get_node` 拿到）
 - `--wiki-token`：wiki 节点 token。**wiki 文档必带**，不带会 404
 - `--wiki-space-id`：wiki 所属 space id。wiki 文档建议带（有的场景不带也行，带着更稳）
-- `--host`：默认 `https://bytedance.larkoffice.com`；海外租户换成 `.larksuite.com`
+- `--host`：租户域名（如 `https://your-tenant.feishu.cn` 或海外租户 `.larksuite.com`）
 
 ### 输出 shape
 
@@ -51,7 +51,7 @@ bash scripts/fetch_client_vars.sh \
   "ok": true,
   "fetched_at": "2026-04-18T08:26:00Z",
   "doc_id": "JaZadXTUmoR8S3xZbX1ljeDwgQw",
-  "host": "https://bytedance.larkoffice.com",
+  "host": "https://your-tenant.feishu.cn",
   "structure_version": 2,
   "block_count": 486,
   "pages_fetched": 5,

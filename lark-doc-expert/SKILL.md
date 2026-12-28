@@ -158,7 +158,7 @@ lark-cli api PATCH /open-apis/docx/v1/documents/{docx_token}/blocks/batch_update
 }
 ```
 
-root frame 会被飞书白板渲染成一个**可见矩形框**（哪怕 fill 是白色或透明），多一圈边框不美观。2026-04 PIPO OnePage collaboration 白板实测被用户手动删除。
+root frame 会被飞书白板渲染成一个**可见矩形框**（哪怕 fill 是白色或透明），多一圈边框不美观，实际使用时容易被手动删除。
 
 **正确做法**：`nodes[]` 直接放业务节点，用**绝对 x/y 坐标**定位，画布原点 (0,0) 就是天然锚点。分组背景用普通 `rect`（dashed + 浅色 fill），不是 frame 容器。子 frame（真正的"盒子"节点）照常用，**只是最外层不要**。
 

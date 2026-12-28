@@ -5,7 +5,7 @@
 #   fetch_client_vars.sh --doc-id <obj_token> \
 #                        [--wiki-token <wiki_node_token>] \
 #                        [--wiki-space-id <id>] \
-#                        [--host https://bytedance.larkoffice.com] \
+#                        [--host https://your-tenant.feishu.cn] \
 #                        --output <path.json>
 #
 # Prerequisites:
@@ -17,7 +17,7 @@
 #     "ok": true,
 #     "fetched_at": "2026-04-18T...",
 #     "doc_id": "...",
-#     "host": "https://bytedance.larkoffice.com",
+#     "host": "https://your-tenant.feishu.cn",
 #     "structure_version": 1,
 #     "block_count": 486,
 #     "pages_fetched": 5,
@@ -34,7 +34,7 @@ DOC_ID=""
 WIKI_TOKEN=""
 WIKI_SPACE_ID=""
 OUTPUT=""
-HOST="https://bytedance.larkoffice.com"
+HOST="${FEISHU_HOST:-https://feishu.cn}"
 LIMIT=100
 
 while [[ $# -gt 0 ]]; do

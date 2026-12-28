@@ -24,9 +24,11 @@ if not mapping_path.exists():
 
 data = json.loads(mapping_path.read_text())
 local_file = args.local_file.lstrip("./")
+entries = data if isinstance(data, list) else data.get("mappings", [])
 
-for entry in data.get("mappings", []):
-    if entry.get("local_file", "").lstrip("./") == local_file:
+for entry in entries:
+    candidate = (entry.get("local_file") or entry.get("local") or "").lstrip("./")
+    if candidate == local_file or candidate == local_file.replace("docs/", ""):
         print(json.dumps(entry, ensure_ascii=False))
         sys.exit(0)
 

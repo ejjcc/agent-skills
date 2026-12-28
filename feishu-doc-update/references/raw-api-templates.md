@@ -242,5 +242,5 @@ lark-cli docs +update --api-version v2 --doc <doc_id> \
 
 ### docs +create 的图片相对路径限制
 
-`lark-cli docs +create --markdown @./file.md` 中引用的图片必须是相对于 CWD 的路径。如果图片下载失败，会在文档中留下 `token=""` 的空 image block（显示为坏图占位符），需要手动删除后用 `docs +media-insert` 重新上传。
+`lark-cli docs +create --doc-format markdown --content @./file.md`（v2 已下线 `--markdown`）中引用的图片必须是相对于 CWD 的路径。如果图片下载失败，会在文档中留下 `token=""` 的空 image block（显示为坏图占位符），需要手动删除后用 `docs +media-insert` 重新上传。
 

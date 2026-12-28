@@ -4,6 +4,7 @@
 import argparse
 import html
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -16,11 +17,8 @@ from typing import Dict, List, Optional, Tuple
 
 
 OPENAPI_BASE = "https://open.feishu.cn"
-BOARD_FILE_BASE = "https://bytedance.larkoffice.com"
-SHELL_ENV_PREFIX = (
-    'export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"; '
-    "export BYTECTL_NON_INTERACTIVE=true BYTECTL_DISABLE_AUTOVIEW=true;"
-)
+BOARD_FILE_BASE = os.environ.get("FEISHU_BASE_URL", "https://feishu.cn")
+SHELL_ENV_PREFIX = 'export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH";'
 
 TEXT_KEYS = {
     "text",
@@ -74,18 +72,24 @@ def shell(cmd: str) -> str:
     return proc.stdout.strip()
 
 
-def ensure_prerequisites() -> None:
-    if shutil.which("bytectl") is None:
-        raise SystemExit("bytectl not found in PATH")
+def get_user_access_token() -> str:
+    token = os.environ.get("FEISHU_USER_ACCESS_TOKEN", "").strip()
+    if token:
+        return token
+    token_cmd = os.environ.get("FEISHU_TOKEN_CMD", "").strip()
+    if token_cmd:
+        return shell(token_cmd)
+    raise SystemExit("Set FEISHU_USER_ACCESS_TOKEN (or FEISHU_TOKEN_CMD) before running the exporter.")
 
 
-def get_openfeishu_user_token() -> str:
-    return shell("bytectl -b -s openfeishu uat")
-
-
-def get_openfeishu_apiinfo() -> Dict[str, object]:
-    raw = shell("bytectl -c openfeishu apiinfo")
-    return json.loads(raw)
+def get_session_cookie() -> str:
+    cookie = os.environ.get("FEISHU_COOKIE", "").strip()
+    if cookie:
+        return cookie
+    cookie_cmd = os.environ.get("FEISHU_COOKIE_CMD", "").strip()
+    if cookie_cmd:
+        return shell(cookie_cmd)
+    return ""
 
 
 def request_bytes(
@@ -581,11 +585,9 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
-    ensure_prerequisites()
 
-    token = get_openfeishu_user_token()
-    apiinfo = get_openfeishu_apiinfo()
-    cookie = json.loads(apiinfo["auth"])["cookie"]
+    token = get_user_access_token()
+    cookie = get_session_cookie()
 
     source_token, docx_token, wiki_title = resolve_doc(args.doc_input, token)
     title = sanitize_filename(args.doc_name or wiki_title or fetch_doc_title(docx_token, token))

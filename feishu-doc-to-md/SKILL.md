@@ -85,13 +85,11 @@ The exporter always wraps a single document into a self-contained directory:
 
 ## Auth Model
 
-The scripted flow intentionally avoids `bytectl openfeishu uapi ...` as the primary transport because that path can block on interactive auth in agent sessions.
+The exporter makes direct HTTPS requests to Feishu/Lark OpenAPI and authenticated file endpoints without blocking on interactive CLI prompts. Provide credentials via environment variables:
 
-The exporter uses:
-
-- `bytectl -b -s openfeishu uat` to fetch a fresh user token
-- `bytectl -c openfeishu apiinfo` to read the current authenticated Lark session cookie
-- direct HTTPS requests to Feishu OpenAPI and authenticated Lark file endpoints
+- `FEISHU_USER_ACCESS_TOKEN` (required, or `FEISHU_TOKEN_CMD` that prints a fresh user access token to stdout)
+- `FEISHU_COOKIE` (optional, or `FEISHU_COOKIE_CMD` for authenticated whiteboard downloads)
+- `FEISHU_BASE_URL` (optional tenant base URL for whiteboard asset downloads, defaults to `https://feishu.cn`)
 
 Keep this model unless you have revalidated a better one end-to-end.
 
@@ -109,9 +107,8 @@ Important:
 
 If the exporter fails before producing JSON:
 
-- Check `bytectl` exists and is logged in
-- Run `bytectl -b -s openfeishu uat`; it must return a token immediately
-- Run `bytectl -c openfeishu apiinfo`; it must return JSON with `auth.cookie`
+- Check `FEISHU_USER_ACCESS_TOKEN` (or `FEISHU_TOKEN_CMD`) is set and returns a valid non-expired user access token
+- If whiteboard downloads return 401/403, verify `FEISHU_COOKIE` (or `FEISHU_COOKIE_CMD`) and `FEISHU_BASE_URL` match your tenant host
 
 If assets are unresolved:
 

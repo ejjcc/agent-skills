@@ -20,15 +20,17 @@ done
 [[ -z "$OUT_DIR" ]] && { echo "--out-dir required" >&2; exit 1; }
 mkdir -p "$OUT_DIR"
 
-# 1. Fetch markdown (extract markdown field from +fetch JSON output)
-lark-cli docs +fetch --doc "$DOC_ID" --as user -q '.data.markdown' > "$OUT_DIR/cloud.md"
+# 1. Fetch markdown. lark-cli `+fetch` defaults to --doc-format xml and stores
+# the markdown body at `.data.document.content` when --doc-format markdown is specified.
+lark-cli docs +fetch --doc "$DOC_ID" --as user --doc-format markdown -q '.data.document.content' > "$OUT_DIR/cloud.md"
 
 # 2. Fetch block tree (full, paginated)
 lark-cli api GET "/open-apis/docx/v1/documents/$DOC_ID/blocks" \
   --as user --page-all --format json > "$OUT_DIR/blocks.json"
 
-# 3. Fetch comments
-COMMENTS_FILE_ID="${WIKI_TOKEN:-$DOC_ID}"
+# 3. Fetch comments. This endpoint requires the docx obj_token as file_id (passing
+# wiki_token fails with 1069307 "not exist"). --wiki-token is accepted for interface stability.
+COMMENTS_FILE_ID="$DOC_ID"
 lark-cli api GET "/open-apis/drive/v1/files/$COMMENTS_FILE_ID/comments" \
   --params '{"file_type":"docx"}' \
   --as user --page-all --format json > "$OUT_DIR/comments.json"

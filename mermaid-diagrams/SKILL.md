@@ -1,7 +1,7 @@
 ---
 name: mermaid-diagrams
 metadata:
-  version: 0.2.0
+  version: 0.3.0
 description: >-
   Create and maintain diagrams in Mermaid text syntax. Use when the user
   explicitly requests Mermaid, a .mmd file, a Mermaid code block, or a diagram
@@ -217,6 +217,9 @@ flowchart LR
 - **Syntax errors** - Misspellings break diagrams; validate syntax in Mermaid Live
 - **Overcomplexity** - Split complex diagrams into multiple focused views
 - **Missing relationships** - Document all important connections between entities
+- **Line breaks in labels** - Use `<br/>` inside node labels, never `\n`
+- **Numbered labels** - Do not start a node label with `1.` `2.`; some renderers parse it as a Markdown list
+- **Italic tags** - Do not use `<i>` in labels; Feishu's Mermaid import fails to render it. `<b>` works
 
 ## Delivery
 

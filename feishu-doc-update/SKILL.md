@@ -1,7 +1,7 @@
 ---
 name: feishu-doc-update
 metadata:
-  version: 2.0.1
+  version: 2.0.3
 description: >-
   将本地 Markdown 变更同步到已关联的飞书文档。适用于"同步文档、sync doc、更新飞书、上传修改、同步到飞书、update doc"等场景。
   有未解决评论时生成标注副本；本地与云端在同一 block 上冲突时生成修订版；否则走 block 级直更。
@@ -25,8 +25,13 @@ description: >-
 
 - 工作区里存在 `docs/feishu-mapping.json`
 - 机器上可执行 `lark-cli`，已完成对应身份的飞书认证
-- 机器上可执行 `playwright-cli`，已 `attach --extension`，用户 Chrome 登录 `bytedance.larkoffice.com`（或对应 host）
+- 机器上可执行 `playwright-cli`，已 `attach --extension`，用户 Chrome 登录对应租户 host（如 `your-tenant.feishu.cn` / `your-tenant.larksuite.com`）
   - 详见 [references/client-vars-fetch.md](references/client-vars-fetch.md)
+  - **无 `playwright-cli` 时的降级路径**（2026-09-08 实测：本机全盘无此二进制）：跳过 3b（`fetch_client_vars.sh`）与 4a（`version_diff.py` 计算的云端 diff `C`），不进入步骤 5 的 `L ∩ C` 决策树，改走以下路径：
+    1. 仍执行 3a 拉取 `comments.json`，存在 `is_solved: false` → 停止，走 6A 标注副本
+    2. 无未解决评论时，直接按 [lark-doc](../lark-doc/SKILL.md) 的块级能力（`docs +update` 按 block ID 做 `block_replace` / `block_insert_after`）更新目标 section
+    3. 写完后立即用 `docs +fetch` 回读该 section，确认内容与本地一致
+    - **此路径不做 `block.version` 比对，因此不保护云端独立变更**——如果云端在本地改动之外还有别人正在编辑同一 block，会被静默覆盖。仅在确认无并发编辑风险时使用；有疑虑就走 6C 修订版
 
 ## 工作流
 

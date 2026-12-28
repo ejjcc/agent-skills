@@ -1,7 +1,7 @@
 ---
 name: shit
 metadata:
-  version: 0.1.0
+  version: 0.1.1
 description: eat 的反向操作——代谢掉过时、冗余、冲突的 Skill、Rule 和 Memory。触发词：/shit、清理、代谢、断舍离、瘦身。
 ---
 
@@ -16,10 +16,11 @@ eat 负责吸收，shit 负责排泄。定期清理才能保持系统轻量、�
 读取以下位置，建立完整清单：
 
 ```
-~/.claude/skills/*/SKILL.md          # 所有 Skill（读 name + description）
-~/.claude/CLAUDE.md                  # 全局指令
-~/.claude/rules/*.md                 # 全局规则
-~/.claude/projects/*/memory/*.md     # 项目记忆
+~/.dot-agents/skills/*/SKILL.md      # Resident skills, skip profile symlinks
+~/.dot-agents/skills-pool/*/SKILL.md # On-demand skills
+~/.dot-agents/AGENTS.md              # Global instructions
+~/.dot-agents/rules/*.md             # Global rules
+~/.claude/projects/*/memory/*.md     # Project memory
 ```
 
 对每个条目记录：名称、用途、最后修改时间。
@@ -58,7 +59,7 @@ eat 负责吸收，shit 负责排泄。定期清理才能保持系统轻量、�
 1. [删除] skills/xxx — 原因：已被 yyy 完全取代
 2. [合并] skills/aaa + skills/bbb → skills/ccc — 原因：功能重叠 90%
 3. [精简] rules/ddd.md — 原因：200 行可压缩到 30 行
-4. [修正] CLAUDE.md 第 N 行与 rules/eee.md 冲突
+4. [修正] AGENTS.md 第 N 行与 rules/eee.md 冲突
 
 保留（健康）：
 - skills/fff ✓
@@ -77,7 +78,7 @@ eat 负责吸收，shit 负责排泄。定期清理才能保持系统轻量、�
 执行时：
 - 删除前备份到 `/tmp/shit-backup-<date>/`，防止误删
 - 合并时保留内容更完整的那份为基础
-- 修改完成后汇报变更摘要
+- 同步更新 `~/.dot-agents/skill-profiles/catalog.json`，运行 `~/.dot-agents/install` 和 `~/.dot-agents/install --doctor` 后汇报变更摘要
 
 ---
 
